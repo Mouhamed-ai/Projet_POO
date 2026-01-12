@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox prefHeight="700.0" prefWidth="1200.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ReservationController">
+    <children>
+        <VBox prefWidth="250.0" styleClass="sidebar" spacing="15">
+            <padding><Insets top="20" left="15" right="15"/></padding>
+            <children>
+                <Label text="RÉSERVATIONS" textFill="#f1c40f" style="-fx-font-weight: bold; -fx-font-size: 20;"/>
+                <Button onAction="#handleRetour" prefWidth="220.0" text="🏠 Accueil" styleClass="btn-yellow" />
+            </children>
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS" spacing="20" style="-fx-background-color: white;">
+            <padding><Insets top="25" right="35" bottom="25" left="35"/></padding>
+            <children>
+                <Label text="Liste des Réservations en attente" textFill="#1b5e20" style="-fx-font-size: 28; -fx-font-weight: bold;" />
+                
+                <TableView fx:id="tableReservations" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="60" />
+                        <TableColumn fx:id="colUser" text="MEMBRE" prefWidth="250" />
+                        <TableColumn fx:id="colLivre" text="LIVRE RÉSERVÉ" prefWidth="300" />
+                        <TableColumn fx:id="colDate" text="DATE" prefWidth="150" />
+                        <TableColumn fx:id="colStatut" text="STATUT" prefWidth="150" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+</HBox>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox prefHeight="650.0" prefWidth="1000.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.StatsController">
+    <children>
+        <!-- SIDEBAR -->
+        <VBox minWidth="220.0" prefWidth="220.0" styleClass="sidebar" spacing="15">
+            <padding><Insets top="30.0" left="15.0" right="15.0" bottom="20.0"/></padding>
+            <children>
+                <Label text="UGB-STATS" textFill="#f1c40f" style="-fx-font-weight: bold; -fx-font-size: 20;"/>
+                <Button onAction="#handleRetour" prefWidth="190.0" text="🏠 Accueil" styleClass="btn-yellow" />
+                <Separator opacity="0.2" />
+                <Label text="Rapports d'activité" textFill="WHITE" style="-fx-font-size: 10;" />
+            </children>
+        </VBox>
+
+        <!-- ZONE DES GRAPHIQUES -->
+        <VBox HBox.hgrow="ALWAYS" spacing="20" style="-fx-background-color: white;">
+            <padding><Insets top="25" right="30" bottom="25" left="30"/></padding>
+            <children>
+                <Label text="Analyses et Statistiques" textFill="#1b5e20" style="-fx-font-size: 26; -fx-font-weight: bold;" />
+                
+                <HBox spacing="20" VBox.vgrow="ALWAYS">
+                    <children>
+                        <!-- GRAPHIQUE 1 : RÉPARTITION -->
+                        <VBox style="-fx-border-color: #eee; -fx-border-radius: 10; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Répartition du Stock" style="-fx-font-weight: bold;" textFill="#7f8c8d" />
+                                <PieChart fx:id="pieChartStock" VBox.vgrow="ALWAYS" />
+                            </children>
+                        </VBox>
+
+                        <!-- GRAPHIQUE 2 : TOP 5 -->
+                        <VBox style="-fx-border-color: #eee; -fx-border-radius: 10; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Top 5 des Livres les plus empruntés" style="-fx-font-weight: bold;" textFill="#7f8c8d" />
+                                <BarChart fx:id="barChartTop" VBox.vgrow="ALWAYS">
+                                    <xAxis><CategoryAxis label="Livres" /></xAxis>
+                                    <yAxis><NumberAxis label="Nb Emprunts" /></yAxis>
+                                </BarChart>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</HBox>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.Circle?>
+
+<VBox alignment="CENTER" prefHeight="500.0" prefWidth="400.0" spacing="20.0" 
+      style="-fx-background-color: #1b5e20;" stylesheets="@style.css" 
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="controllers.LoginController">
+   
+   <padding>
+      <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+   </padding>
+
+   <children>
+      <!-- SECTION LOGO / ICONE -->
+      <VBox alignment="CENTER" spacing="10.0">
+         <children>
+            <!-- Si tu n'as pas encore de logo, ce cercle jaune simule l'emplacement -->
+            <StackPane>
+               <children>
+                  <Circle fill="#f1c40f" radius="40.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="2.0" />
+                  <Label text="UGB" textFill="#1b5e20">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Label>
+               </children>
+            </StackPane>
+            
+            <Label text="CONNEXION" textFill="#f1c40f">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+            <Label text="Espace Administration" textFill="WHITE" style="-fx-font-style: italic;" />
+         </children>
+      </VBox>
+
+      <!-- FORMULAIRE (DANS UNE VBOX BLANCHE POUR LE CONTRASTE) -->
+      <VBox spacing="15.0" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 5);">
+         <children>
+            <!-- Identifiant -->
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Nom d'utilisateur" textFill="#7f8c8d">
+                     <font><Font name="System Bold" size="12.0" /></font>
+                  </Label>
+                  <TextField fx:id="txtUser" prefHeight="40.0" promptText="..." 
+                             style="-fx-background-color: #f4f4f4; -fx-border-color: #ddd; -fx-border-radius: 5;" />
+               </children>
+            </VBox>
+
+            <!-- Mot de passe -->
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Mot de passe" textFill="#7f8c8d">
+                     <font><Font name="System Bold" size="12.0" /></font>
+                  </Label>
+                  <PasswordField fx:id="txtPass" onAction="#handleLogin" prefHeight="40.0" promptText="..." 
+                                 style="-fx-background-color: #f4f4f4; -fx-border-color: #ddd; -fx-border-radius: 5;" />
+               </children>
+            </VBox>
+
+            <!-- Message d'erreur -->
+            <Label fx:id="lblMessage" alignment="CENTER" maxWidth="1.7976931348623157E308" textFill="#e74c3c">
+               <font><Font name="System Bold" size="11.0" /></font>
+            </Label>
+
+            <!-- Bouton de connexion -->
+            <Button onAction="#handleLogin" prefHeight="45.0" prefWidth="300.0" 
+                    styleClass="btn-yellow" text="SE CONNECTER" 
+                    style="-fx-font-size: 14; -fx-font-weight: bold; -fx-cursor: hand;" />
+         </children>
+      </VBox>
+
+      <!-- FOOTER -->
+      <VBox alignment="CENTER" spacing="5.0">
+         <children>
+            <Label text="UGB Library Management System" textFill="WHITE" style="-fx-font-size: 10;" />
+            <HBox alignment="CENTER" spacing="5">
+               <children>
+                  <Region prefHeight="3.0" prefWidth="15.0" style="-fx-background-color: #27ae60;" />
+                  <Region prefHeight="3.0" prefWidth="15.0" style="-fx-background-color: #f1c40f;" />
+                  <Region prefHeight="3.0" prefWidth="15.0" style="-fx-background-color: #e74c3c;" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</VBox>

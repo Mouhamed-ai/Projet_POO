@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox prefHeight="650.0" prefWidth="1000.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.EmpruntController">
+    <children>
+        <!-- SIDEBAR -->
+        <VBox minWidth="220.0" prefWidth="220.0" styleClass="sidebar" spacing="15" HBox.hgrow="NEVER">
+            <padding><Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/></padding>
+            <children>
+                <Label text="UGB-LIB" textFill="#f1c40f" style="-fx-font-weight: bold; -fx-font-size: 20;"/>
+                <Button onAction="#handleRetour" prefWidth="190.0" text="🏠 Accueil" styleClass="btn-yellow" />
+                <Separator opacity="0.2" />
+                <Button prefWidth="190.0" text="🔄 Emprunts" styleClass="menu-button, menu-active" />
+                <Region VBox.vgrow="ALWAYS" />
+            </children>
+        </VBox>
+
+        <!-- CONTENT -->
+        <VBox HBox.hgrow="ALWAYS" spacing="15" style="-fx-background-color: white;">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <children>
+                <Label text="Gestion des Prêts et Retours" textFill="#1b5e20" style="-fx-font-size: 24; -fx-font-weight: bold;" />
+
+                <!-- FORMULAIRE -->
+                <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f9f9f9; -fx-padding: 15; -fx-background-radius: 10;">
+                    <children>
+                        <TextField fx:id="txtIdUtilisateur" promptText="ID Membre" prefWidth="100" />
+                        <TextField fx:id="txtIdLivre" promptText="ID Livre" prefWidth="100" />
+                        <Button onAction="#handleEmprunter" text="VALIDER PRÊT" styleClass="btn-green" prefWidth="150" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button onAction="#handleRetourner" text="MARQUER RETOUR" styleClass="btn-red" prefWidth="150" />
+                    </children>
+                </HBox>
+
+                <!-- TABLEAU -->
+                <TableView fx:id="tableEmprunts" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                        <TableColumn fx:id="colUser" prefWidth="100.0" text="ID USER" />
+                        <TableColumn fx:id="colLivre" prefWidth="100.0" text="ID LIVRE" />
+                        <TableColumn fx:id="colDateE" prefWidth="130.0" text="EMPRUNT" />
+                        <TableColumn fx:id="colDateP" prefWidth="130.0" text="PRÉVU" />
+                        <TableColumn fx:id="colDateR" prefWidth="130.0" text="RENDU" />
+                        <TableColumn fx:id="colPenalite" prefWidth="100.0" text="AMENDE" />
+                    </columns>
+                </TableView>
+                <Button onAction="#handleActualiser" text="🔄 Actualiser la liste" prefWidth="180" />
+            </children>
+        </VBox>
+    </children>
+</HBox>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
+
+<HBox prefHeight="700.0" prefWidth="1200.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.LivreController">
+    <children>
+        <!-- SIDEBAR - VERT SÉNÉGAL -->
+        <VBox minWidth="260.0" prefWidth="260.0" styleClass="sidebar" spacing="15">
+            <padding><Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/></padding>
+            <children>
+                <VBox alignment="CENTER" spacing="10">
+                    <children>
+                        <Label text="Bibliotheque UGB" textFill="#f1c40f" style="-fx-font-weight: bold; -fx-font-size: 22;"/>
+                        <Separator opacity="0.3" prefWidth="150.0" />
+                    </children>
+                    <padding><Insets bottom="20.0"/></padding>
+                </VBox>
+
+                <Button onAction="#handleRetour" prefWidth="230.0" text="🏠 Menu Principal" styleClass="btn-yellow" />
+                <Separator opacity="0.2" />
+                <Button prefWidth="230.0" text="📚 Gestion Livres" styleClass="menu-button, menu-active" />
+                
+                <Region VBox.vgrow="ALWAYS" />
+            </children>
+        </VBox>
+
+        <!-- ZONE DE TRAVAIL -->
+        <VBox HBox.hgrow="ALWAYS" spacing="20" style="-fx-background-color: white;">
+            <padding><Insets top="25" right="30" bottom="25" left="30"/></padding>
+            <children>
+                <!-- ENTETE AVEC EXPORTS -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <children>
+                        <Label text="Gestion du Stock" textFill="#1b5e20" style="-fx-font-size: 26; -fx-font-weight: bold;" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button onAction="#handleExportCSV" text="📥 Export CSV" styleClass="btn-yellow" prefHeight="35"/>
+                        <Button onAction="#handleExportPDF" text="📄 Export PDF" styleClass="btn-red" prefHeight="35"/>
+                    </children>
+                </HBox>
+
+                <!-- FORMULAIRE (AJOUT ET MODIFICATION) -->
+                <VBox spacing="10" style="-fx-background-color: #f9f9f9; -fx-padding: 15; -fx-background-radius: 10; -fx-border-color: #ddd;">
+                    <children>
+                        <HBox spacing="10" alignment="BOTTOM_LEFT">
+                            <children>
+                                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Titre" style="-fx-font-size: 11;" textFill="#7f8c8d" />
+                                        <TextField fx:id="txtTitre" promptText="Titre du livre" prefHeight="35.0" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Auteur" style="-fx-font-size: 11;" textFill="#7f8c8d" />
+                                        <TextField fx:id="txtAuteur" promptText="Auteur" prefHeight="35.0" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5">
+                                    <children>
+                                        <Label text="ISBN" style="-fx-font-size: 11;" textFill="#7f8c8d" />
+                                        <TextField fx:id="txtIsbn" promptText="Code ISBN" prefWidth="120" prefHeight="35.0" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5">
+                                    <children>
+                                        <Label text="Quantité" style="-fx-font-size: 11;" textFill="#7f8c8d" />
+                                        <TextField fx:id="txtQte" promptText="Qté" prefWidth="60" prefHeight="35.0" />
+                                    </children>
+                                </VBox>
+                                
+                                <!-- BOUTON MODIFIER (JAUNE) -->
+                                <Button onAction="#handleModifier" text="📝 MODIFIER" styleClass="btn-yellow" prefHeight="35.0" prefWidth="100.0" />
+                                
+                                <!-- BOUTON AJOUTER (VERT) -->
+                                <Button onAction="#handleAjouter" text="+ AJOUTER" styleClass="btn-green" prefHeight="35.0" prefWidth="100.0" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- RECHERCHE -->
+                <TextField fx:id="txtRecherche" onKeyReleased="#handleRechercher" prefHeight="40.0" promptText="🔍 Rechercher par titre, auteur ou ISBN..." styleClass="search-bar" />
+
+                <!-- TABLEAU -->
+                <TableView fx:id="tableLivres" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50" />
+                        <TableColumn fx:id="colTitre" text="TITRE DU LIVRE" prefWidth="300" />
+                        <TableColumn fx:id="colAuteur" text="AUTEUR" prefWidth="180" />
+                        <TableColumn fx:id="colIsbn" text="ISBN" prefWidth="150" />
+                        <TableColumn fx:id="colQte" text="DISPO" prefWidth="100" />
+                    </columns>
+                </TableView>
+                
+                <!-- ACTIONS BAS DE PAGE -->
+                <HBox spacing="15" alignment="CENTER_RIGHT">
+                    <children>
+                        <Button onAction="#handleActualiser" text="🔄 Actualiser" prefHeight="35.0" />
+                        <Button onAction="#handleReserver" text="📅 Réserver" styleClass="btn-yellow" prefHeight="35.0" prefWidth="120.0" />
+                        <Button onAction="#handleSupprimer" text="🗑️ Supprimer" styleClass="btn-red" prefHeight="35.0" prefWidth="120.0" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</HBox>

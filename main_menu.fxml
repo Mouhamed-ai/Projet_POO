@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
+
+<HBox prefHeight="650.0" prefWidth="1000.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.MenuController">
+   <children>
+      <!-- SIDEBAR - VERT UGB -->
+      <VBox minWidth="250.0" prefWidth="250.0" styleClass="sidebar" spacing="12" HBox.hgrow="NEVER">
+         <padding><Insets top="25.0" left="15.0" right="15.0" bottom="20.0"/></padding>
+         <children>
+            <VBox alignment="CENTER" spacing="10">
+               <children>
+                  <!-- LOGO AGRANDI -->
+                  <ImageView fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@images/logo_ugb.png" /></image>
+                  </ImageView>
+                  <Label text="BIBLIOTHÈQUE UGB" textFill="#f1c40f" style="-fx-font-weight: bold; -fx-font-size: 18;"/>
+               </children>
+               <padding><Insets bottom="25.0"/></padding>
+            </VBox>
+
+            <Button prefWidth="220" text="🏠 Dashboard" styleClass="menu-button, menu-active" />
+            <Button onAction="#ouvrirLivres" prefWidth="220" text="📚 Gestion Livres" styleClass="menu-button" />
+            <Button onAction="#ouvrirUsers" prefWidth="220" text="👥 Membres" styleClass="menu-button" />
+            <Button onAction="#ouvrirEmprunts" prefWidth="220" text="🔄 Emprunts" styleClass="menu-button" />
+            <Button onAction="#ouvrirReservations" prefWidth="220" text="📅 Réservations" styleClass="menu-button" />
+            
+            <Region VBox.vgrow="ALWAYS" />
+            
+            <!-- Le drapeau a été supprimé ici -->
+            <Label text="Université Gaston Berger" textFill="WHITE" style="-fx-font-size: 10; -fx-opacity: 0.7;" />
+         </children>
+      </VBox>
+
+      <!-- CONTENU CENTRAL - FLEXIBLE -->
+      <VBox HBox.hgrow="ALWAYS" spacing="15" style="-fx-background-color: #f8f9fa;">
+         <padding><Insets top="20" right="25" bottom="20" left="25"/></padding>
+         <children>
+            <Label text="TABLEAU DE BORD CONCRET" textFill="#1b5e20" style="-fx-font-size: 24; -fx-font-weight: bold;" />
+
+            <!-- COMPTEURS (Maintenant 4 avec Réservations) -->
+            <HBox spacing="10">
+               <children>
+                  <VBox HBox.hgrow="ALWAYS" styleClass="stat-card" style="-fx-border-color: #27ae60;">
+                     <children>
+                        <Label text="LIVRES" textFill="#7f8c8d" style="-fx-font-size: 10;" />
+                        <Label fx:id="lblTotalLivres" text="0" style="-fx-font-size: 26; -fx-font-weight: bold;" textFill="#1b5e20" />
+                     </children>
+                  </VBox>
+                  <VBox HBox.hgrow="ALWAYS" styleClass="stat-card" style="-fx-border-color: #3498db;">
+                     <children>
+                        <Label text="MEMBRES" textFill="#7f8c8d" style="-fx-font-size: 10;" />
+                        <Label fx:id="lblTotalMembres" text="0" style="-fx-font-size: 26; -fx-font-weight: bold;" textFill="#1b5e20" />
+                     </children>
+                  </VBox>
+                  <VBox HBox.hgrow="ALWAYS" styleClass="stat-card" style="-fx-border-color: #f1c40f;">
+                     <children>
+                        <Label text="RÉSERVATIONS" textFill="#7f8c8d" style="-fx-font-size: 10;" />
+                        <Label fx:id="lblTotalReservations" text="0" style="-fx-font-size: 26; -fx-font-weight: bold;" textFill="#1b5e20" />
+                     </children>
+                  </VBox>
+                  <VBox HBox.hgrow="ALWAYS" styleClass="stat-card" style="-fx-border-color: #e74c3c;">
+                     <children>
+                        <Label text="RETARDS" textFill="#7f8c8d" style="-fx-font-size: 10;" />
+                        <Label fx:id="lblTotalRetards" text="0" style="-fx-font-size: 26; -fx-font-weight: bold;" textFill="#e74c3c" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <!-- GRAPHIQUE ET ALERTES -->
+            <HBox spacing="15" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Statistiques de Disponibilité" style="-fx-font-weight: bold;" textFill="#1b5e20" />
+                        <PieChart fx:id="pieChartStock" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+                  <VBox minWidth="300.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+                     <children>
+                        <Label text="⚠ Alertes de Retard" style="-fx-font-weight: bold;" textFill="#e74c3c" />
+                        <ListView fx:id="listAlertes" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-border-color: transparent;" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <!-- PIED DE PAGE -->
+            <HBox alignment="CENTER_RIGHT">
+               <children>
+                  <Button onAction="#quitter" text="🚪 Fermer la Session" styleClass="btn-red" prefWidth="160" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</HBox>
